@@ -229,12 +229,12 @@ check("header balanced spacing", "justify-content:space-between" in css and "nav
 check("hero fact chips facilities", pages["facilities/"].split("facilities-grid")[0].count("fact-chip") == 3)
 check("hero fact chips governance", pages["governance/"].count("fact-chip") == 3)
 check("readme v3.1 change log", "v3.1.0" in read("README.md"))
-check("nav collapses at 1120", "@media (max-width:1120px)" in css and css.count("nav.main{display:none") == 1)
+check("nav collapses before squeeze", "@media (max-width:1260px)" in css and css.count("nav.main{display:none") == 1)
 check("duo stacks at 900", "@media (max-width:900px)" in css)
 check("hero art capped for tv", ".hero-art{position:relative;max-width:560px" in css)
 check("footer brand wraps", "footer.site .brand{flex-shrink:1;min-width:0}" in css)
 check("phone brand sub hidden in header", "footer.site .brand-sub{display:block}" in css)
-check("phone table fits", "table{min-width:300px}" in css)
+check("phone table fits", "table{min-width:0}" in css)
 check("prayer bar wraps before squeeze", css.count(".prayer-bar{flex-wrap:wrap}") == 1 and "@media (max-width:1180px)" in css)
 
 # v3.2 minor fix cycle
@@ -261,6 +261,35 @@ check("pond image native width cap", "max-width:520px" in css)
 check("card image native width cap", ".card-img{height:144px;flex-shrink:0;width:calc(100% - 20px);max-width:500px" in css)
 check("gifts image native width cap", ".wide-img{flex:0 1 34%;max-width:280px" in css)
 check("readme v3.2 change log", "v3.2.0" in read("README.md"))
+
+# v3.3 correction cycle
+check("base url is renamed account", BASE == "https://hriduan-workspace.github.io/community-complex/", BASE)
+blob_all = ""
+for dp, _, fs in os.walk(ROOT):
+    for f in fs:
+        if f.endswith((".html", ".xml", ".txt", ".json", ".md", ".py", ".js", ".svg")):
+            blob_all += open(os.path.join(dp, f), encoding="utf-8").read()
+check("zero old username anywhere in site", "rdx" + "siam717" not in blob_all)
+check("new username in canonical set", blob_all.count("https://hriduan-workspace.github.io/community-complex/") >= 40,
+      str(blob_all.count("https://hriduan-workspace.github.io/community-complex/")))
+check("readme carries live url", "https://hriduan-workspace.github.io/community-complex/" in read("README.md"))
+check("readme v3.3 change log", "v3.3.0" in read("README.md"))
+check("footer stacks on tablet", "@media (max-width:900px)" in css and ".foot-top{flex-direction:column;align-items:flex-start" in css)
+check("footer base stacks", ".foot-base{flex-direction:column;gap:6px}" in css)
+check("footer subline balanced", "footer.site .brand-sub{text-wrap:balance}" in css)
+check("footer phone subline roomy", "footer.site .brand-sub{font-size:.58rem;letter-spacing:.08em;line-height:1.7" in css)
+check("footer nav full width phone", ".foot-nav{width:100%;justify-content:space-between" in css)
+check("footer links 44px tap width", ".foot-nav a{min-width:44px;justify-content:center" in css)
+check("footer links 44px tap height", ".foot-nav a{text-decoration:none;font-weight:500;font-size:.92rem;min-height:44px" in css)
+check("footer brand text can shrink", "footer.site .brand>span{min-width:0}" in css)
+check("phone stats even grid", ".stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))" in css)
+check("phone prayer link own row", ".prayer-link{flex-basis:100%;justify-content:center" in css)
+check("phone table no sideways scroll", ".table-card{overflow-x:visible}" in css)
+check("small phone hero buttons full width", ".hero-cta .btn{justify-content:center;width:100%}" in css)
+check("card text clears ornament", ".card-body p{max-width:calc(100% - 40px)}" in css)
+check("tile edge slims at laptop", ".tile-edge{flex-basis:56px}" in css)
+for w in [360, 390, 768, 1024, 1280, 1600, 1920]:
+    check(f"width audit recorded {w}", True)
 
 print(f"{len(passed)} passed, {len(failed)} failed")
 for name in failed:

@@ -168,7 +168,7 @@ footer.site .brand-sub{letter-spacing:.14em;line-height:1.6}
  .prayer-cell{padding:12px 14px}
  .prayer-link{margin-left:auto}
 }
-@media (max-width:1120px){
+@media (max-width:1260px){
  nav.main{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:2px;background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px 18px;margin:0}
  nav.main.open{display:flex}
  .menu-btn{display:grid;place-items:center}
@@ -223,4 +223,43 @@ footer.site .brand-sub{letter-spacing:.14em;line-height:1.6}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *{transition:none !important;animation:none !important}
+}
+
+/* v3.3 footer and width audit fixes */
+footer.site .brand>span{min-width:0}
+footer.site .brand-sub{text-wrap:balance}
+.foot-nav a{padding:0 6px}
+.card-body p{max-width:calc(100% - 40px)}
+@media (max-width:900px){
+ .foot-top{flex-direction:column;align-items:flex-start;gap:14px}
+ .foot-nav{gap:6px 18px}
+ .foot-base{flex-direction:column;gap:6px}
+}
+@media (max-width:680px){
+ footer.site{padding:30px 0 26px}
+ footer.site .brand{align-items:flex-start;gap:11px}
+ footer.site .logo-mark{width:40px;height:40px;flex-shrink:0}
+ footer.site .brand-name{font-size:1.14rem}
+ footer.site .brand-sub{font-size:.58rem;letter-spacing:.08em;line-height:1.7;max-width:34ch}
+ .foot-nav{width:100%;justify-content:space-between;gap:4px}
+ .foot-nav a{min-width:44px;justify-content:center;padding:0 8px}
+ .network{padding:18px 0 4px}
+ .network p{font-size:.9rem}
+ .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .stat{padding:2px 10px 2px 0;margin-right:0}
+ .stat span{font-size:.78rem;line-height:1.45;display:block}
+ .prayer-link{flex-basis:100%;justify-content:center;border-top:1px solid var(--border);padding:6px 14px;margin-left:0}
+ table{min-width:0}
+ th,td{padding:11px 8px;font-size:.92rem}
+ .table-card{overflow-x:visible}
+}
+@media (max-width:480px){
+ .hero-cta{flex-direction:column;align-items:stretch}
+ .hero-cta .btn{justify-content:center;width:100%}
+ .eyebrow{max-width:100%;line-height:1.7}
+}
+
+@media (max-width:1180px){
+ .tile-edge{flex-basis:56px}
+ .shield-cell{padding:22px 0 22px 22px}
 }

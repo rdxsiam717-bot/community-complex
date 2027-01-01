@@ -1,5 +1,5 @@
 {
-  "baseUrl": "https://rdxsiam717-bot.github.io/community-complex/",
-  "appliedBaseUrl": "https://rdxsiam717-bot.github.io/community-complex/",
+  "baseUrl": "https://hriduan-workspace.github.io/community-complex/",
+  "appliedBaseUrl": "https://hriduan-workspace.github.io/community-complex/",
   "note": "Change baseUrl to the custom domain, run python3 tools/build.py, then redeploy. Every public URL updates at once."
 }

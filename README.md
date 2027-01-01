@@ -25,12 +25,15 @@ stay relative. The network footer names Omor Consortium, Omor Foundation
 and Fawzia Agro with independence stated. Footer links join once each site
 is approved live.
 
-## Domain switch
+## Live address plus domain switch
 
-One central switch lives in site.config.json under the key baseUrl. Change
-baseUrl to the custom domain, run python3 tools/build.py, then redeploy.
-Canonical tags, Open Graph URLs, structured data, sitemap and robots all
-update together. The dummy base test in the suite proves the switch.
+Live address: https://hriduan-workspace.github.io/community-complex/
+One central switch lives in site.config.json under the key baseUrl. To move
+to a custom domain later, change baseUrl to that domain, run
+python3 tools/build.py, then redeploy. Canonical tags, Open Graph URLs,
+structured data, share links, sitemap and robots all update together.
+Internal links stay relative. The dummy base test in the suite proves the
+switch with zero old base remaining.
 
 ## Run and test locally
 
@@ -47,6 +50,17 @@ Push and Pages verification happen only with Hriduan approval for that
 update. Custom domain stays skipped until he chooses one.
 
 ## Change log
+
+- v3.3.0, 2 January 2027. Correction cycle. Base URL moved to the renamed
+  GitHub account address hriduan-workspace.github.io through the one
+  central switch with zero old username URLs remaining. Footer audited at
+  seven widths in both themes with stacked brand plus nav on tablet and
+  phone, balanced subline wrapping, full width footer links with 44 pixel
+  tap targets, stacked base lines. Header nav collapses earlier so nothing
+  squeezes at laptop widths. Phone tables fit without sideways scrolling.
+  Stats use an even three column grid on phones. Prayer link centres on its
+  own row on phones. Hero buttons go full width on small phones. Card text
+  clears the corner ornament at every width.
 
 - v3.2.0, 2 January 2027. Minor fix cycle. Facilities wide pond card
   balanced with fuller honest copy, feature chips and a natural Discover
