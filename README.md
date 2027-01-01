@@ -11,10 +11,13 @@ is built or registered yet.
 Tile and Turquoise, matched module by module to the approved concept.
 Dark mode uses deep navy with turquoise tile and gold accents. Light mode
 uses ivory with turquoise headings and gold buttons. Content and module
-order stay identical in both themes. Hero, card and gift imagery is cropped
-from the approved concept artwork itself, compressed to WebP, then embedded
-as data URIs in assets/images.css so the site ships complete in one text
-snapshot push. Imagery is labelled illustrative. Playfair Display plus
+order stay identical in both themes. Hero, card and gift imagery is fresh
+high resolution illustrative artwork generated to match the approved concept
+slot by slot in subject, composition and palette, compressed to WebP at
+retina sizes, then embedded as data URIs in assets/images.css so the site
+ships complete in one text snapshot push. Imagery is labelled illustrative
+artwork in the approved design language. No Bangladesh map is used anywhere
+on this site. Playfair Display plus
 Inter load from Google Fonts with strong system fallbacks.
 
 ## Structure
@@ -50,6 +53,14 @@ Push and Pages verification happen only with Hriduan approval for that
 update. Custom domain stays skipped until he chooses one.
 
 ## Change log
+
+- v3.4.0, 2 January 2027. High resolution image upgrade. All eight images
+  regenerated fresh at native 2048 pixel widths (gifts 1600) matching the
+  approved Tile and Turquoise concept in subject, composition and palette,
+  shipped as WebP data URIs at hero 1536 by 1380, cards 1536 by 480, gifts
+  896 by 555, quality 78, images.css 2,010,752 bytes. Alt text and captions
+  now read illustrative artwork in the approved design language. Layout,
+  arch masks and dark plus light parity unchanged. No Bangladesh map used.
 
 - v3.3.0, 2 January 2027. Correction cycle. Base URL moved to the renamed
   GitHub account address hriduan-workspace.github.io through the one

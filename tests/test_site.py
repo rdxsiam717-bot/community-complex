@@ -141,13 +141,13 @@ js = read("assets/site.js")
 check("theme persists", "localStorage" in js and "cc-theme" in js)
 
 total = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(ROOT) for f in fs)
-check(f"site weight {total} bytes under 900 KB", total < 900_000, str(total))
+check(f"site weight {total} bytes under 2.6 MB", total < 2_600_000, str(total))
 
 
 # v3 concept imagery and typography
 imgcss = read("assets/images.css")
-check("images.css under 900 KB", len(imgcss.encode()) < 900_000, str(len(imgcss.encode())))
-check("eight embedded concept images", imgcss.count("data:image/webp;base64,") == 8,
+check("images.css under 2.2 MB", len(imgcss.encode()) < 2_200_000, str(len(imgcss.encode())))
+check("eight embedded high resolution images", imgcss.count("data:image/webp;base64,") == 8,
       str(imgcss.count("data:image/webp;base64,")))
 for name in ["hero", "madrasa", "library", "centre", "playground", "eidgah", "pond", "gifts"]:
     check(f"embedded image class img-{name}", f".img-{name}" in imgcss)
@@ -156,14 +156,33 @@ for route, text in pages.items():
     check(f"/{route} loads Inter", "family=Inter" in text)
     check(f"/{route} loads images.css", "assets/images.css" in text)
     check(f"/{route} imagery labelled illustrative", "Illustrative" in text)
-check("home hero uses concept crop", 'arch-in img-hero' in home)
-check("home six card crops", sum(home.count(f"card-img img-{n}") for n in
+check("home hero uses high resolution image", 'arch-in img-hero' in home)
+check("home six card images", sum(home.count(f"card-img img-{n}") for n in
       ["madrasa", "library", "centre", "playground", "eidgah", "pond"]) == 6)
-check("home gifts crop", "wide-img img-gifts" in home)
+check("home gifts image", "wide-img img-gifts" in home)
 check("facilities seven arched cards", len(re.findall(r'class="card[ "]', pages["facilities/"])) == 7)
 check("inner pages carry imagery", all("img-" in pages[r] for r in
       ["facilities/", "governance/", "accounts/", "about/", "contact/"]))
 check("no drawn scene svg remains", "<linearGradient" not in allcopy)
+
+# v3.4 per-image dimension and byte assertions
+import base64 as _b64, io as _io
+from PIL import Image as _Image
+_expected = {"hero": (1400, 1200), "madrasa": (1100, 400), "library": (1100, 400),
+             "centre": (1100, 400), "playground": (1100, 400), "eidgah": (1100, 400),
+             "pond": (1100, 400), "gifts": (700, 400)}
+for _name, (_minw, _minh) in _expected.items():
+    _m = re.search(r"\.img-" + _name + r'\{background-image:url\("data:image/webp;base64,([A-Za-z0-9+/=]+)"\)\}', imgcss)
+    check(f"img-{_name} data uri present", _m is not None)
+    if _m:
+        _raw = _b64.b64decode(_m.group(1))
+        _im = _Image.open(_io.BytesIO(_raw))
+        check(f"img-{_name} shipped width {_im.size[0]} at least {_minw}", _im.size[0] >= _minw)
+        check(f"img-{_name} shipped height {_im.size[1]} at least {_minh}", _im.size[1] >= _minh)
+        check(f"img-{_name} bytes {len(_raw)} sane", 10_000 < len(_raw) < 700_000)
+check("no Bangladesh map on site", "bangladesh" not in " ".join(pages.values()).lower())
+check("captions say approved design language",
+      "illustrative artwork in the approved" in allcopy.lower())
 
 
 for route, text in pages.items():
