@@ -24,7 +24,7 @@ Inter load from Google Fonts with strong system fallbacks.
 
 Clean directory routes: home, facilities, governance, accounts, about and
 contact, plus a custom not found page, robots and sitemap. Internal links
-stay relative. The network footer names Omor Consortium, Farzan Foundation
+stay relative. The network footer names Omor Consortium, Farzana Foundation
 and Fawzia Agro with independence stated. Footer links join once each site
 is approved live.
 
@@ -55,11 +55,11 @@ update. Custom domain stays skipped until he chooses one.
 ## Link policy
 
 This site links only to interconnected Omor network websites. Footer links
-reach Omor Consortium, Farzan Foundation plus Fawzia Agro, each verified live
+reach Omor Consortium, Farzana Foundation plus Fawzia Agro, each verified live
 before linking. No social media links. No external resource links in
 visible copy. Google Fonts loads as a stylesheet resource with strong
 system fallbacks. Visible navigation stays inside the network plus this
-site. Internal links stay relative plus clean. Farzan Foundation keeps
+site. Internal links stay relative plus clean. Farzana Foundation keeps
 its existing Pages address as link destination. Omor Consortium stands
 as the central hub of the network panel.
 
@@ -88,7 +88,7 @@ missing page work.
 
 - v3.5.0, 2 January 2027. Network-only links plus content depth cycle.
   Every outbound anchor audited. Footer network panel now links only to
-  verified live Omor Consortium, Farzan Foundation plus Fawzia Agro sites.
+  verified live Omor Consortium, Farzana Foundation plus Fawzia Agro sites.
   Each header page gained substantial honest sections: earning model, day
   rhythm plus programmes on home; seven spaces in detail on facilities;
   deed, trustees, procedures plus automatic operation on governance;

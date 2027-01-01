@@ -45,7 +45,7 @@ for route, text in pages.items():
     check(f"/{route} skip link", 'class="skip"' in text)
     check(f"/{route} theme toggle", "theme-toggle" in text)
     check(f"/{route} network footer names", all(n in text for n in
-          ["Omor Consortium", "Farzan Foundation", "Fawzia Agro"]))
+          ["Omor Consortium", "Farzana Foundation", "Fawzia Agro"]))
     check(f"/{route} independence stated", "Independent" in text or "independent" in text)
     check(f"/{route} no file name links", not re.search(r'href="[^"]*index\.html', text))
     check(f"/{route} 404 never linked", "404.html" not in text)
@@ -182,11 +182,11 @@ for _name, (_minw, _minh) in _expected.items():
         check(f"img-{_name} bytes {len(_raw)} sane", 10_000 < len(_raw) < 700_000)
 check("no Bangladesh map on site", "bangladesh" not in " ".join(pages.values()).lower())
 # rename verification: old foundation name must appear nowhere
-_old_name = "Omor " + "Foundation"
-check("zero old foundation name in pages plus README",
-      _old_name not in allcopy and _old_name not in read("404.html"))
-check("Farzan Foundation named in footer network",
-      all("Farzan Foundation" in text for text in pages.values()))
+for _old_name in ["Omor " + "Foundation", "Farzan " + "Foundation"]:
+    check(f"zero old foundation name {_old_name} in pages plus README",
+          _old_name not in allcopy and _old_name not in read("404.html"))
+check("Farzana Foundation named in footer network",
+      all("Farzana Foundation" in text for text in pages.values()))
 
 # v3.5 network-only outbound links plus content depth
 NETWORK = ["https://hriduan-workspace.github.io/omor-consortium/",
