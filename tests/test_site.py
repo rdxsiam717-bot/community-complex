@@ -45,7 +45,7 @@ for route, text in pages.items():
     check(f"/{route} skip link", 'class="skip"' in text)
     check(f"/{route} theme toggle", "theme-toggle" in text)
     check(f"/{route} network footer names", all(n in text for n in
-          ["Omor Consortium", "Omor Foundation", "Fawzia Agro"]))
+          ["Omor Consortium", "Farzan Foundation", "Fawzia Agro"]))
     check(f"/{route} independence stated", "Independent" in text or "independent" in text)
     check(f"/{route} no file name links", not re.search(r'href="[^"]*index\.html', text))
     check(f"/{route} 404 never linked", "404.html" not in text)
@@ -181,6 +181,36 @@ for _name, (_minw, _minh) in _expected.items():
         check(f"img-{_name} shipped height {_im.size[1]} at least {_minh}", _im.size[1] >= _minh)
         check(f"img-{_name} bytes {len(_raw)} sane", 10_000 < len(_raw) < 700_000)
 check("no Bangladesh map on site", "bangladesh" not in " ".join(pages.values()).lower())
+# rename verification: old foundation name must appear nowhere
+_old_name = "Omor " + "Foundation"
+check("zero old foundation name in pages plus README",
+      _old_name not in allcopy and _old_name not in read("404.html"))
+check("Farzan Foundation named in footer network",
+      all("Farzan Foundation" in text for text in pages.values()))
+
+# v3.5 network-only outbound links plus content depth
+NETWORK = ["https://hriduan-workspace.github.io/omor-consortium/",
+           "https://hriduan-workspace.github.io/omor-foundation/",
+           "https://hriduan-workspace.github.io/fawzia-agro/"]
+for route, text in list(pages.items()) + [("404", read("404.html"))]:
+    anchors = re.findall(r'<a [^>]*href="([^"]+)"', text)
+    external = [a for a in anchors if a.startswith("http")]
+    check(f"/{route} outbound anchors network only",
+          all(a in NETWORK for a in external), "; ".join(external))
+    for url in NETWORK:
+        check(f"/{route} links {url.split('/')[-2]}", url in anchors)
+    check(f"/{route} no social links",
+          not any(d in text for d in ["facebook.com", "instagram.com", "youtube.com",
+                                      "twitter.com", "x.com/", "tiktok.com"]))
+_expected_h2 = {"": 5, "facilities/": 4, "governance/": 5, "accounts/": 5,
+                "about/": 4, "contact/": 3}
+_expected_img = {"": 8, "facilities/": 8, "governance/": 2, "accounts/": 2,
+                 "about/": 2, "contact/": 3}
+for route, text in pages.items():
+    check(f"/{route} content sections {_expected_h2[route]}",
+          len(re.findall(r"<h2", text)) == _expected_h2[route])
+    check(f"/{route} imagery slots {_expected_img[route]}",
+          len(re.findall(r'class="[^"]*img-', text)) == _expected_img[route])
 check("captions say approved design language",
       "illustrative artwork in the approved" in allcopy.lower())
 

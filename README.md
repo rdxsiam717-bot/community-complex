@@ -24,7 +24,7 @@ Inter load from Google Fonts with strong system fallbacks.
 
 Clean directory routes: home, facilities, governance, accounts, about and
 contact, plus a custom not found page, robots and sitemap. Internal links
-stay relative. The network footer names Omor Consortium, Omor Foundation
+stay relative. The network footer names Omor Consortium, Farzan Foundation
 and Fawzia Agro with independence stated. Footer links join once each site
 is approved live.
 
@@ -52,7 +52,49 @@ on a temporary copy with a dummy base.
 Push and Pages verification happen only with Hriduan approval for that
 update. Custom domain stays skipped until he chooses one.
 
+## Link policy
+
+This site links only to interconnected Omor network websites. Footer links
+reach Omor Consortium, Farzan Foundation plus Fawzia Agro, each verified live
+before linking. No social media links. No external resource links in
+visible copy. Google Fonts loads as a stylesheet resource with strong
+system fallbacks. Visible navigation stays inside the network plus this
+site. Internal links stay relative plus clean. Farzan Foundation keeps
+its existing Pages address as link destination. Omor Consortium stands
+as the central hub of the network panel.
+
+## Completeness by page
+
+Basis: four measured parts averaged. Content sections present versus
+planned. Imagery slots filled versus planned. Truth fields settled versus
+tracked fields, where tracked fields are stated facts plus explicit Not
+stated fields counted uniquely per page. Network links verified versus
+three planned. Percentages come from those counts only.
+
+| Page | Sections | Imagery | Truth settled | Links | Completeness |
+|---|---|---|---|---|---|
+| Home | 5/5 | 8/8 | 5/12 | 3/3 | 85.4% |
+| Facilities | 4/4 | 8/8 | 7/24 | 3/3 | 82.3% |
+| Governance | 5/5 | 2/2 | 6/10 | 3/3 | 90.0% |
+| Accounts | 5/5 | 2/2 | 4/11 | 3/3 | 84.1% |
+| About | 4/4 | 2/2 | 5/11 | 3/3 | 86.4% |
+| Contact | 3/3 | 3/3 | 2/7 | 3/3 | 82.1% |
+
+Truth settled stays below full while location, figures, dates plus legal
+form remain Not stated. That gap is honest planning state rather than
+missing page work.
+
 ## Change log
+
+- v3.5.0, 2 January 2027. Network-only links plus content depth cycle.
+  Every outbound anchor audited. Footer network panel now links only to
+  verified live Omor Consortium, Farzan Foundation plus Fawzia Agro sites.
+  Each header page gained substantial honest sections: earning model, day
+  rhythm plus programmes on home; seven spaces in detail on facilities;
+  deed, trustees, procedures plus automatic operation on governance;
+  income, expenses, reporting plus audit on accounts; story, principles
+  plus planning gates on about; visit planning plus question routes on
+  contact. Completeness table added with measured basis.
 
 - v3.4.0, 2 January 2027. High resolution image upgrade. All eight images
   regenerated fresh at native 2048 pixel widths (gifts 1600) matching the
