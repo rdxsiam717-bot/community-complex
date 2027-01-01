@@ -56,7 +56,7 @@ check("descriptions unique", len(descs) == len(ROUTES), str(len(descs)))
 for route, text in pages.items():
     depth = route.count("/")
     for href in re.findall(r'(?:href|src)="([^"]+)"', text):
-        if href.startswith(("http://", "https://", "#", "mailto:")):
+        if href.startswith(("http://", "https://", "#", "mailto:", "data:")):
             continue
         target = href.split("#")[0]
         if not target:
@@ -164,6 +164,13 @@ check("facilities seven arched cards", pages["facilities/"].count('class="card"'
 check("inner pages carry imagery", all("img-" in pages[r] for r in
       ["facilities/", "governance/", "accounts/", "about/", "contact/"]))
 check("no drawn scene svg remains", "<linearGradient" not in allcopy)
+
+
+for route, text in pages.items():
+    check(f"/{route} star favicon data uri", 'rel="icon" href="data:image/svg+xml,' in text)
+    check(f"/{route} og image hosted svg", f'property="og:image" content="{BASE}assets/og.svg"' in text)
+check("og svg exists", os.path.isfile(os.path.join(ROOT, "assets/og.svg")))
+check("og svg carries brand", "Community Complex" in read("assets/og.svg"))
 
 # domain switch path proof on a temporary copy
 dummy = "https://example-domain.test/"
