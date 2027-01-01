@@ -8,74 +8,49 @@ is built or registered yet.
 
 ## Locked design
 
-Tile and Turquoise. Dark mode uses deep navy with turquoise tile and gold
-accents. Light mode uses ivory with turquoise headings and gold buttons.
-Content and module order stay identical in both themes. Imagery is inline
-SVG illustrative artwork in the approved arch and tile language, so the site
-ships complete with zero external requests.
+Tile and Turquoise, matched module by module to the approved concept.
+Dark mode uses deep navy with turquoise tile and gold accents. Light mode
+uses ivory with turquoise headings and gold buttons. Content and module
+order stay identical in both themes. Hero, card and gift imagery is cropped
+from the approved concept artwork itself, compressed to WebP, then embedded
+as data URIs in assets/images.css so the site ships complete in one text
+snapshot push. Imagery is labelled illustrative. Playfair Display plus
+Inter load from Google Fonts with strong system fallbacks.
 
 ## Structure
 
-Clean directory URLs with relative internal links throughout.
+Clean directory routes: home, facilities, governance, accounts, about and
+contact, plus a custom not found page, robots and sitemap. Internal links
+stay relative. The network footer names Omor Consortium, Omor Foundation
+and Fawzia Agro with independence stated. Footer links join once each site
+is approved live.
 
-- `/` home with hero arch, gift draw bar and space cards
-- `/facilities/` the seven planned spaces
-- `/governance/` ownership, trustees and automatic operation
-- `/accounts/` separate published accounts plan
-- `/about/` purpose and current stage
-- `/contact/` visit and contact details once confirmed
-- `404.html` custom not found page, never linked in navigation
+## Domain switch
 
-## One place to change the public address
+One central switch lives in site.config.json under the key baseUrl. Change
+baseUrl to the custom domain, run python3 tools/build.py, then redeploy.
+Canonical tags, Open Graph URLs, structured data, sitemap and robots all
+update together. The dummy base test in the suite proves the switch.
 
-Every public URL comes from one value: `baseUrl` in `site.config.json`.
-Current value: `https://rdxsiam717-bot.github.io/community-complex/`
+## Run and test locally
 
-To connect a custom domain later:
+Serve the folder with any static server, for example
+python3 -m http.server from this directory. Run the suite with
+python3 tests/test_site.py. The suite covers routes, links, canonical
+shape, sitemap, comma rule, truth phrases, banned phrases, contrast in
+both themes, embedded imagery, fonts, module order and the domain switch
+on a temporary copy with a dummy base.
 
-1. Edit `baseUrl` in `site.config.json` to the new address.
-2. Run `python3 tools/build.py`.
-3. Redeploy the repository root.
+## Deployment boundary
 
-Canonical tags, Open Graph URLs, structured data, share links, `sitemap.xml`
-and `robots.txt` all update together. Internal links and assets stay
-relative, so nothing else changes.
-
-## Run locally
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000/`.
-
-## Tests
-
-```bash
-python3 tests/test_site.py
-```
-
-The suite checks routes, relative link resolution, clean URLs, unique titles,
-canonical shape, sitemap exactness, copy rules, truth statements, contrast in
-both themes, theme parity hooks, overflow guards and page weight. It also
-proves the domain switch path on a temporary copy with a dummy base address.
-
-## Deployment state
-
-GitHub Pages from the `main` branch root. Custom domain intentionally not
-connected yet. Push only with Hriduan approval for that update.
-
-## Interlinks
-
-The footer names Omor Consortium, Omor Foundation and Fawzia Agro with roles
-stated. Links join once those sites are approved live. The complex stays
-independent with separate governance and separate accounts.
+Push and Pages verification happen only with Hriduan approval for that
+update. Custom domain stays skipped until he chooses one.
 
 ## Change log
 
-- v2.0.0, 1 January 2027: rebuilt from scratch to match the approved Tile
-  and Turquoise concept. Hero arch scene, five prayer gift draw bar, six
-  space cards, gifts and transparency wide cards, central base URL config
-  with generator script, full test suite.
-- v1.0.0, 31 December 2026: first local checkpoint, kept as backup outside
-  this repository.
+- v3.0.0, 1 January 2027. Correction rebuild. Real concept imagery cropped
+  from the approved artwork replaces drawn scenes. Playfair Display plus
+  Inter typography, tile pattern bands, arched cards, prayer bar with five
+  gift draw cells, gifts and transparency duo, premium inner pages.
+- v2.0.0, 1 January 2027. First live build with inline drawn artwork.
+- v1.0.0, 31 December 2026. First local checkpoint.

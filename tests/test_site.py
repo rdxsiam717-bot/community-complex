@@ -141,7 +141,29 @@ js = read("assets/site.js")
 check("theme persists", "localStorage" in js and "cc-theme" in js)
 
 total = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(ROOT) for f in fs)
-check(f"site weight {total} bytes under 400 KB", total < 400_000, str(total))
+check(f"site weight {total} bytes under 900 KB", total < 900_000, str(total))
+
+
+# v3 concept imagery and typography
+imgcss = read("assets/images.css")
+check("images.css under 900 KB", len(imgcss.encode()) < 900_000, str(len(imgcss.encode())))
+check("eight embedded concept images", imgcss.count("data:image/webp;base64,") == 8,
+      str(imgcss.count("data:image/webp;base64,")))
+for name in ["hero", "madrasa", "library", "centre", "playground", "eidgah", "pond", "gifts"]:
+    check(f"embedded image class img-{name}", f".img-{name}" in imgcss)
+for route, text in pages.items():
+    check(f"/{route} loads Playfair Display", "Playfair+Display" in text)
+    check(f"/{route} loads Inter", "family=Inter" in text)
+    check(f"/{route} loads images.css", "assets/images.css" in text)
+    check(f"/{route} imagery labelled illustrative", "Illustrative" in text)
+check("home hero uses concept crop", 'arch-in img-hero' in home)
+check("home six card crops", sum(home.count(f"card-img img-{n}") for n in
+      ["madrasa", "library", "centre", "playground", "eidgah", "pond"]) == 6)
+check("home gifts crop", "wide-img img-gifts" in home)
+check("facilities seven arched cards", pages["facilities/"].count('class="card"') == 7)
+check("inner pages carry imagery", all("img-" in pages[r] for r in
+      ["facilities/", "governance/", "accounts/", "about/", "contact/"]))
+check("no drawn scene svg remains", "<linearGradient" not in allcopy)
 
 # domain switch path proof on a temporary copy
 dummy = "https://example-domain.test/"
