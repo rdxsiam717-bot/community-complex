@@ -59,8 +59,8 @@ reach Omor Consortium, Farzana Foundation plus Fawzia Agro, each verified live
 before linking. No social media links. No external resource links in
 visible copy. Google Fonts loads as a stylesheet resource with strong
 system fallbacks. Visible navigation stays inside the network plus this
-site. Internal links stay relative plus clean. Farzana Foundation keeps
-its existing Pages address as link destination. Omor Consortium stands
+site. Internal links stay relative plus clean. Farzana Foundation links to its verified live Pages address
+at hriduan-workspace.github.io/farzana-foundation/. Omor Consortium stands
 as the central hub of the network panel.
 
 ## Completeness by page

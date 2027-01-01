@@ -190,7 +190,7 @@ check("Farzana Foundation named in footer network",
 
 # v3.5 network-only outbound links plus content depth
 NETWORK = ["https://hriduan-workspace.github.io/omor-consortium/",
-           "https://hriduan-workspace.github.io/omor-foundation/",
+           "https://hriduan-workspace.github.io/farzana-foundation/",
            "https://hriduan-workspace.github.io/fawzia-agro/"]
 for route, text in list(pages.items()) + [("404", read("404.html"))]:
     anchors = re.findall(r'<a [^>]*href="([^"]+)"', text)
