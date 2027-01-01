@@ -79,7 +79,7 @@ for phrase in ["A <em>courtyard</em> for the whole community.", "Five prayers. F
     check(f"home carries concept module: {phrase[:34]}", phrase in home)
 for name in ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]:
     check(f"prayer cell {name}", f"<b>{name}</b>" in home)
-check("five gift draw labels", home.count("<span>Gift draw</span>") == 5)
+check("five gift draw labels", home.count('<span class="gift-label">Gift draw</span>') == 5)
 check("true stats 5 acres 7 spaces 1 community",
       all(s in home for s in ["<b>5</b>", "<b>7</b>", "<b>1</b>", "Acres of shared ground"]))
 order = [home.find(x) for x in ["hero-in", "prayer-bar", "Spaces for every part of life", "Gifts &amp; Prizes", "Transparency", "network"]]
@@ -160,7 +160,7 @@ check("home hero uses concept crop", 'arch-in img-hero' in home)
 check("home six card crops", sum(home.count(f"card-img img-{n}") for n in
       ["madrasa", "library", "centre", "playground", "eidgah", "pond"]) == 6)
 check("home gifts crop", "wide-img img-gifts" in home)
-check("facilities seven arched cards", pages["facilities/"].count('class="card"') == 7)
+check("facilities seven arched cards", len(re.findall(r'class="card[ "]', pages["facilities/"])) == 7)
 check("inner pages carry imagery", all("img-" in pages[r] for r in
       ["facilities/", "governance/", "accounts/", "about/", "contact/"]))
 check("no drawn scene svg remains", "<linearGradient" not in allcopy)
@@ -196,6 +196,46 @@ with tempfile.TemporaryDirectory() as tmp:
     rb = open(os.path.join(copy_root, "robots.txt"), encoding="utf-8").read()
     check("dummy robots sitemap", f"Sitemap: {dummy}sitemap.xml" in rb)
 check("real base restored in repo config", json.load(open(os.path.join(ROOT, "site.config.json")))["baseUrl"] == BASE)
+
+
+
+# v3.1 visual audit fix cycle
+check("gift label nowrap rule", ".gift-label" in css and "white-space:nowrap" in css.split(".gift-label")[1].split("}")[0])
+check("prayer cells equal heights", "grid-auto-rows:1fr" in css)
+check("prayer cell min height shared", ".prayer-cell{display:flex;align-items:center" in css and "min-height:84px" in css)
+for theme, tok in [("dark", dark), ("light", light)]:
+    for bg in ["--bg", "--bg2"]:
+        r = ratio(tok["--caption"], tok[bg])
+        check(f"{theme} caption contrast on {bg} = {r:.2f}", r >= 4.5, f"{r:.2f}")
+check("caption uses caption token", ".art-caption{font-size:.82rem;color:var(--caption)" in css)
+for route, text in pages.items():
+    check(f"/{route} toggle moon icon", 'class="icon-moon"' in text)
+    check(f"/{route} toggle sun icon", 'class="icon-sun"' in text)
+check("toggle moon hidden in dark", 'html[data-theme="dark"] .icon-moon{display:none}' in css)
+check("toggle sun hidden in light", 'html[data-theme="light"] .icon-sun{display:none}' in css)
+check("toggle aria labels in js", "Switch to light theme" in js and "Switch to dark theme" in js)
+check("facilities grid class", 'class="grid facilities-grid"' in pages["facilities/"])
+check("pond wide card", 'class="card card-wide" id="pond"' in pages["facilities/"])
+check("wide card spans row", ".facilities-grid .card-wide{grid-column:1/-1" in css)
+for route in ["facilities/", "governance/", "accounts/", "about/", "contact/"]:
+    check(f"/{route} hero sharp arch crop", 'arch-in img-hero' in pages[route])
+check("page art arch aspect", ".page-art .arch-in{aspect-ratio:355/330}" in css)
+check("page art width capped", ".page-art{max-width:400px" in css)
+check("no wide page hero aspect remains", "16/10.5" not in css)
+check("card image native height", ".card-img{height:144px" in css)
+check("discover pinned to card foot", ".discover{margin-top:auto" in css)
+check("info grid natural heights", ".info-grid{align-items:start}" in css)
+check("header balanced spacing", "justify-content:space-between" in css and "nav.main{display:flex;gap:26px;margin:0 auto}" in css)
+check("hero fact chips facilities", pages["facilities/"].count("fact-chip") == 3)
+check("hero fact chips governance", pages["governance/"].count("fact-chip") == 3)
+check("readme v3.1 change log", "v3.1.0" in read("README.md"))
+check("nav collapses at 1120", "@media (max-width:1120px)" in css and css.count("nav.main{display:none") == 1)
+check("duo stacks at 900", "@media (max-width:900px)" in css)
+check("hero art capped for tv", ".hero-art{position:relative;max-width:560px" in css)
+check("footer brand wraps", "footer.site .brand{flex-shrink:1;min-width:0}" in css)
+check("phone brand sub hidden in header", "footer.site .brand-sub{display:block}" in css)
+check("phone table fits", "table{min-width:300px}" in css)
+check("prayer bar wraps before squeeze", css.count(".prayer-bar{flex-wrap:wrap}") == 1 and "@media (max-width:1180px)" in css)
 
 print(f"{len(passed)} passed, {len(failed)} failed")
 for name in failed:

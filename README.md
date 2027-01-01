@@ -48,6 +48,13 @@ update. Custom domain stays skipped until he chooses one.
 
 ## Change log
 
+- v3.1.0, 1 January 2027. Visual audit fix cycle. Prayer bar gift labels
+  stay on one line with shared baselines. Inner page heroes use the sharp
+  home arch crop at a true arch aspect. Facilities grid finishes with a
+  wide pond card. Card spacing tightened at native crop height. Hero
+  caption contrast raised in both themes. Theme toggle swaps crescent
+  and sun icons by theme. Header spacing balanced.
+
 - v3.0.0, 1 January 2027. Correction rebuild. Real concept imagery cropped
   from the approved artwork replaces drawn scenes. Playfair Display plus
   Inter typography, tile pattern bands, arched cards, prayer bar with five
