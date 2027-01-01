@@ -226,7 +226,7 @@ check("card image native height", ".card-img{height:144px" in css)
 check("discover pinned to card foot", ".discover{margin-top:auto" in css)
 check("info grid natural heights", ".info-grid{align-items:start}" in css)
 check("header balanced spacing", "justify-content:space-between" in css and "nav.main{display:flex;gap:26px;margin:0 auto}" in css)
-check("hero fact chips facilities", pages["facilities/"].count("fact-chip") == 3)
+check("hero fact chips facilities", pages["facilities/"].split("facilities-grid")[0].count("fact-chip") == 3)
 check("hero fact chips governance", pages["governance/"].count("fact-chip") == 3)
 check("readme v3.1 change log", "v3.1.0" in read("README.md"))
 check("nav collapses at 1120", "@media (max-width:1120px)" in css and css.count("nav.main{display:none") == 1)
@@ -236,6 +236,31 @@ check("footer brand wraps", "footer.site .brand{flex-shrink:1;min-width:0}" in c
 check("phone brand sub hidden in header", "footer.site .brand-sub{display:block}" in css)
 check("phone table fits", "table{min-width:300px}" in css)
 check("prayer bar wraps before squeeze", css.count(".prayer-bar{flex-wrap:wrap}") == 1 and "@media (max-width:1180px)" in css)
+
+# v3.2 minor fix cycle
+for route, text in pages.items():
+    check(f"/{route} no are Not stated glitch", "are Not stated" not in text)
+    check(f"/{route} no is Not stated glitch", "is Not stated" not in text)
+check("facilities labelled Not stated fields",
+      all(s in pages["facilities/"] for s in ["Sizes: Not stated.", "Layouts: Not stated.", "Opening dates: Not stated."]))
+check("governance labelled Not stated fields",
+      all(s in pages["governance/"] for s in ["Trustee names: Not stated.", "Registration dates: Not stated."]))
+check("contact labelled Not stated fields",
+      pages["contact/"].count("Address: Not stated.") == 4)
+fac = pages["facilities/"]
+pond = fac[fac.find('id="pond"'):]
+check("pond richer copy", "sits after the Eidgah at the quiet edge" in pond and "quiet reflection" in pond.lower())
+check("pond planning honesty", "Final size stays open while planning continues." in pond)
+check("pond feature chips", pond.count('class="fact-chip"') == 4)
+check("pond chips before discover", pond.find("pond-chips") < pond.find('class="discover"'))
+check("pond discover natural margin", ".facilities-grid .card-wide .discover{margin-top:12px}" in css)
+check("pond ornament with text block", ".facilities-grid .card-wide .ornament{top:24px" in css)
+check("pond arch corners gentle", "border-radius:88px 20px 20px 88px" in css)
+check("pond elliptical mask removed", "border-radius:999px 24px 24px 999px" not in css)
+check("pond image native width cap", "max-width:520px" in css)
+check("card image native width cap", ".card-img{height:144px;flex-shrink:0;width:calc(100% - 20px);max-width:500px" in css)
+check("gifts image native width cap", ".wide-img{flex:0 1 34%;max-width:280px" in css)
+check("readme v3.2 change log", "v3.2.0" in read("README.md"))
 
 print(f"{len(passed)} passed, {len(failed)} failed")
 for name in failed:

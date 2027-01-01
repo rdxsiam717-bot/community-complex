@@ -48,6 +48,12 @@ update. Custom domain stays skipped until he chooses one.
 
 ## Change log
 
+- v3.2.0, 2 January 2027. Minor fix cycle. Facilities wide pond card
+  balanced with fuller honest copy, feature chips and a natural Discover
+  position. Pond image corners use a gentle arch radius with a hairline
+  frame. Notice copy reads naturally with labelled Not stated fields.
+  Card image display widths capped at native crop widths with no upscale.
+
 - v3.1.0, 1 January 2027. Visual audit fix cycle. Prayer bar gift labels
   stay on one line with shared baselines. Inner page heroes use the sharp
   home arch crop at a true arch aspect. Facilities grid finishes with a
